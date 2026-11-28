@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixora — AI 图片工具</title>
+  <style>
+    :root{--bg:#080b14;--card:#101522;--muted:#9ba7bd;--text:#f7f9ff;--primary:#7c6cf2;--cyan:#5bd6c6}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--text);background:radial-gradient(circle at 80% 10%,#252052 0,transparent 24%),var(--bg)}a{color:inherit;text-decoration:none}.nav{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,7vw);position:sticky;top:0;background:#080b14cc;backdrop-filter:blur(16px);z-index:10}.logo{font-weight:800;font-size:21px}.logo span{color:#8174ff}.links{display:flex;gap:28px;color:#bcc5d6;font-size:14px}.links a:hover{color:white}.login{border:1px solid #ffffff20;background:#ffffff08;padding:10px 16px;border-radius:10px}.hero{max-width:1120px;margin:auto;padding:68px 24px 36px;text-align:center}.tag{display:inline-block;color:#bdb5ff;background:#7568df20;border:1px solid #7568df40;border-radius:999px;padding:7px 12px;font-size:13px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:22px 0}.hero h1 span{background:linear-gradient(100deg,#a89eff,#67dfd0);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:auto;line-height:1.8}.app{max-width:1120px;margin:30px auto 80px;padding:0 24px}.panel{background:linear-gradient(145deg,#111728,#0d111e);border:1px solid #ffffff12;border-radius:20px;padding:20px;box-shadow:0 24px 70px #0005}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:0;color:var(--muted);background:transparent;padding:10px 14px;border-radius:9px;cursor:pointer}.tab.active{background:#7c6cf230;color:white}.workspace{display:grid;grid-template-columns:360px 1fr;gap:20px}.controls label{display:block;color:#cad2e2;font-size:13px;margin:6px 0 8px}textarea,input,select{width:100%;border:1px solid #ffffff15;background:#090d18;color:white;border-radius:10px;padding:12px;outline:none}textarea{resize:vertical;min-height:110px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.generate{width:100%;border:0;border-radius:10px;padding:14px;margin-top:16px;color:white;font-weight:700;background:linear-gradient(100deg,#745fe9,#5ccbbb);cursor:pointer}.preview{min-height:440px;border-radius:14px;background:#090d18;border:1px solid #ffffff10;display:grid;place-items:center;overflow:hidden}.preview canvas,.preview img{width:100%;height:100%;object-fit:cover}.placeholder{text-align:center;color:#72809a}.placeholder div{font-size:48px;margin-bottom:12px}.qr-section{display:none}.qr-layout{display:grid;grid-template-columns:360px 1fr;gap:20px}.qr-preview{min-height:440px}.qr-preview canvas{width:250px;height:250px;max-width:80%;background:white;padding:16px;border-radius:12px}.toast{position:fixed;right:20px;bottom:20px;background:#171d2d;border:1px solid #ffffff18;padding:14px 18px;border-radius:10px;transform:translateY(100px);transition:.3s}@media(max-width:800px){.links{display:none}.workspace,.qr-layout{grid-template-columns:1fr}.preview,.qr-preview{min-height:320px}.hero{padding-top:48px}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="logo" href="#">Pixora <span>AI</span></a><div class="links"><a href="#">首页</a><a href="#ai">AI 创作</a><a href="#qr">二维码</a></div><button class="login" id="loginBtn">登录</button></nav>
+  <header class="hero"><span class="tag">由 AI 驱动的创意工作台</span><h1>把创意变成<br><span>精彩图片</span></h1><p>使用文字生成视觉作品，也可快速制作个性化二维码，让创意立即呈现。</p></header>
+
+  <main class="app" id="ai">
+    <div class="panel">
+      <div class="tabs"><button class="tab active" data-tab="ai">AI 图片</button><button class="tab" data-tab="qr">智能二维码</button></div>
+      <section class="workspace" id="aiPanel">
+        <aside class="controls">
+          <label for="prompt">描述你想创建的画面</label><textarea id="prompt" placeholder="例如：宇宙中的流动极光山脉，电影级光影">一座漂浮在云端的未来城市，清晨薄雾，电影级光影</textarea>
+          <div class="row"><div><label for="style">风格</label><select id="style"><option>电影级</option><option>写实</option><option>插画</option><option>赛博朋克</option></select></div><div><label for="ratio">比例</label><select id="ratio"><option value="1:1">1:1 方形</option><option value="16:9">16:9 横幅</option><option value="9:16">9:16 手机</option></select></div></div>
+          <button class="generate" id="generateBtn">生成图片 ✨</button>
+        </aside>
+        <div class="preview" id="preview"><div class="placeholder"><div>◈</div>输入创意并开始生成</div></div>
+      </section>
+
+      <section class="qr-layout qr-section" id="qrPanel">
+        <aside class="controls"><label for="qrText">链接或文字</label><textarea id="qrText" placeholder="输入网址或文本">https://wwwwwwww1000.walkers.dev</textarea><div class="row"><div><label for="qrColor">前景色</label><input id="qrColor" type="color" value="#111827"></div><div><label for="qrBg">背景色</label><input id="qrBg" type="color" value="#ffffff"></div></div><button class="generate" id="makeQr">生成二维码</button><button class="generate" id="downloadQr">下载二维码</button></aside>
+        <div class="preview qr-preview" id="qrPreview"><div class="placeholder"><div>▦</div>二维码将在此显示</div></div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    const $=s=>document.querySelector(s),toast=$('#toast');
+    function showToast(text){toast.textContent=text;toast.style.transform='translateY(0)';setTimeout(()=>toast.style.transform='translateY(100px)',2200)}
+    document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');const qr=tab.dataset.tab==='qr';$('#aiPanel').style.display=qr?'none':'grid';$('#qrPanel').style.display=qr?'grid':'none'});
+    $('#loginBtn').onclick=()=>showToast('Google 登录需连接 OAuth 客户端 ID');
+    $('#generateBtn').onclick=()=>{const preview=$('#preview'),prompt=$('#prompt').value.trim();if(!prompt)return showToast('请输入画面描述');preview.innerHTML='<div class="placeholder"><div>✦</div>正在生成创意图片...</div>';setTimeout(()=>{const c=document.createElement('canvas');c.width=1000;c.height=1000;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1000,1000);g.addColorStop(0,'#15163d');g.addColorStop(.5,'#6554bb');g.addColorStop(1,'#64cdbb');x.fillStyle=g;x.fillRect(0,0,1000,1000);for(let i=0;i<90;i++){x.fillStyle=`hsla(${200+i*2},70%,75%,${Math.random()*.35})`;x.beginPath();x.arc(Math.random()*1000,Math.random()*1000,Math.random()*35+4,0,Math.PI*2);x.fill()}x.fillStyle='#fff';x.globalAlpha=.92;x.font='bold 38px sans-serif';x.fillText(prompt.slice(0,24),50,850);x.font='22px sans-serif';x.fillText($('#style').value+' · Pixora AI',50,900);preview.replaceChildren(c);showToast('演示图片已生成')},900)};
+    function makeQr(){const text=$('#qrText').value.trim();if(!text)return showToast('请输入二维码内容');const qr=qrcode(0,'M');qr.addData(text);qr.make();const size=300,cell=Math.floor(size/qr.getModuleCount()),margin=10;const c=document.createElement('canvas');c.width=c.height=size+margin*2;const x=c.getContext('2d');x.fillStyle=$('#qrBg').value;x.fillRect(0,0,c.width,c.height);x.fillStyle=$('#qrColor').value;for(let r=0;r<qr.getModuleCount();r++)for(let col=0;col<qr.getModuleCount();col++)if(qr.isDark(r,col))x.fillRect(margin+col*cell,margin+r*cell,cell,cell);$('#qrPreview').replaceChildren(c)}
+    $('#makeQr').onclick=makeQr;$('#downloadQr').onclick=()=>{const c=$('#qrPreview canvas');if(!c)return showToast('请先生成二维码');const a=document.createElement('a');a.download='pixora-qrcode.png';a.href=c.toDataURL();a.click()};makeQr();
+  </script>
+</body>
+</html>
